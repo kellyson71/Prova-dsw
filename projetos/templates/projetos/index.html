@@ -12,12 +12,15 @@
     <!--
         Desafio: projetos vistos recentemente por este visitante.
         Exibir este bloco somente quando houver projetos vistos.
+    -->
+    {% if vistos %}
     <p class="vistos">
         <strong>Vistos recentemente:</strong>
-        <a href="#">Título do projeto</a>
-        <a href="#">Título do projeto</a>
+        {% for visto in vistos %}
+            <a href="{% url 'projetos:detalhes' visto.pk %}">{{ visto.titulo }}</a>
+        {% endfor %}
     </p>
-    -->
+    {% endif %}
 
     <div class="grade">
         {% for projeto in projetos %}
@@ -26,7 +29,11 @@
                     Banner do projeto: exibir a imagem cadastrada (com o título no alt).
                     Quando o projeto não tiver banner, manter o bloco abaixo.
                 -->
-                <div class="banner sem-imagem">Projeto sem banner</div>
+                {% if projeto.banner %}
+                    <img class="banner" src="{{ projeto.banner.url }}" alt="{{ projeto.titulo }}">
+                {% else %}
+                    <div class="banner sem-imagem">Projeto sem banner</div>
+                {% endif %}
 
                 <h3>{{ projeto.titulo }}</h3>
                 <dl>
@@ -37,7 +44,7 @@
                     <dt>Integrantes</dt>
                     <dd>{{ projeto.integrantes.count }}</dd>
                 </dl>
-                <a class="link" href="{% url 'projetos:detalhe' projeto.pk %}">Ver projeto</a>
+                <a class="link" href="{% url 'projetos:detalhes' projeto.pk %}">Ver projeto</a>
             </article>
         {% empty %}
             <p class="aviso">Nenhum projeto inscrito até o momento.</p>

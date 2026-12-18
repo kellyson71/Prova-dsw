@@ -11,10 +11,14 @@
         <p class="descricao">Preencha os dados do projeto e informe os integrantes da equipe.</p>
     </header>
 
-    <form class="formulario" method="post">
+    <form class="formulario" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ formset.management_form }}
 
         <!-- Erros gerais: do formulário do projeto e do conjunto de integrantes -->
         <div class="erros-gerais">
+            {{ form.non_field_errors }}
+            {{ formset.non_form_errors }}
         </div>
 
         <div class="campo">
@@ -48,6 +52,11 @@
         </div>
 
         <!-- Campo do banner (imagem do projeto), com os seus erros -->
+        <div class="campo">
+            {{ form.banner.label_tag }}
+            {{ form.banner }}
+            {{ form.banner.errors }}
+        </div>
 
         <h2>Integrantes</h2>
         <div class="tabela">
