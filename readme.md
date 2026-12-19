@@ -1,21 +1,32 @@
-1.porque o validator fica salvo na migracao, ai o django acha que o campo mudou
-mas ele so roda no python, o banco nem sabe dele, por isso o sql vem vazio
-e no admin funciona porque o form do admin e feito em cima do model
+# SGMostra
 
-2.ataque csrf, um site de fora faz o seu navegador mandar um post pro nosso usando o seu login
-sem o token da erro 403 e nao salva nada
+Sistema de inscrição de projetos na Mostra de Projetos 2026, com cadastro de usuários, login, integrantes e banner opcional.
 
-3.get nao deve mexer no banco, se apagasse no get qualquer link podia excluir o projeto
-entao no get so aparece a pagina de confirmar, exclui mesmo no post
+## Como executar
 
-4.a) porque a pessoa pode digitar o endereco na mao, o botao sumir nao impede nada
-quem barra e a view, que da 403 se nao for o autor
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-4.b) so uma chave aleatoria, nao tem nome nem senha
-os dados mesmo ficam no banco, na tabela django_session
+Acesso em http://127.0.0.1:8000/. Para entrar na administração, crio um usuário com `python manage.py createsuperuser`.
 
-5.fica na sessao, no servidor (django_session)
-na sessao o usuario nao consegue mexer, no cookie fica no navegador e ele pode ver e alterar
+## Respostas
+
+1. Entendo que o validator fica salvo na migração, então o Django identifica uma mudança no campo. Ele só roda no Python, sem alterar a estrutura do banco, por isso o SQL fica vazio. No admin funciona porque o formulário é feito a partir do model.
+
+2. Eu uso o token para evitar um ataque CSRF, quando outro site tenta fazer o navegador enviar um POST usando o meu login. Sem o token, a requisição recebe erro 403 e não salva nada.
+
+3. Eu deixo o GET apenas mostrar a confirmação, porque ele não deve excluir dados. Se a exclusão acontecesse no GET, abrir um link já poderia apagar o projeto. Por isso só excluo no POST.
+
+4.a) Eu verifico o autor na view porque a pessoa pode digitar o endereço diretamente. Esconder o botão não impede o acesso; a view retorna 403 se o usuário logado não for o autor.
+
+4.b) Com a configuração usada, eu encontro no cookie de sessão apenas uma chave aleatória, sem nome ou senha. Os dados ficam no servidor, na tabela django_session.
+
+5. Eu guardo o histórico na sessão, no servidor, na tabela django_session. Assim, o visitante não consegue editar a lista diretamente, como poderia fazer se eu guardasse os projetos num cookie comum no navegador.
 
 ## Orientações dos templates fornecidos
 
