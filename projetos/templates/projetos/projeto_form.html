@@ -15,7 +15,6 @@
         {% csrf_token %}
         {{ formset.management_form }}
 
-        <!-- Erros gerais: do formulário do projeto e do conjunto de integrantes -->
         <div class="erros-gerais">
             {{ form.non_field_errors }}
             {{ formset.non_form_errors }}
@@ -51,7 +50,6 @@
             {{ form.coorientador.errors }}
         </div>
 
-        <!-- Campo do banner (imagem do projeto), com os seus erros -->
         <div class="campo">
             {{ form.banner.label_tag }}
             {{ form.banner }}
@@ -75,6 +73,8 @@
                                 {{ f.id }}
                                 {{ f.nome }}
                                 {{ f.nome.errors }}
+                                {{ f.id.errors }}
+                                {{ f.non_field_errors }}
                             </td>
                             <td>
                                 {{ f.matricula }}

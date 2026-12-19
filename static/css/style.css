@@ -1,6 +1,3 @@
-/* SGMostra · Mostra de Projetos 2026 · IFRN Campus Pau dos Ferros
-   Cores inspiradas na identidade visual dos Institutos Federais (verde #2F9E41 e vermelho #C8191E). */
-
 :root {
     --fundo: #f4f7f4;
     --superficie: #ffffff;
@@ -9,7 +6,6 @@
     --linha: #e2e8f0;
     --linha-forte: #cbd5e1;
 
-    /* Cores institucionais dos Institutos Federais */
     --destaque: #2f9e41;
     --destaque-escuro: #237a32;
     --destaque-claro: #e9f6eb;
@@ -80,8 +76,6 @@ h3 {
     padding: 0 24px;
 }
 
-/* ---------- Cabeçalho ---------- */
-
 .cabecalho {
     position: sticky;
     top: 0;
@@ -115,7 +109,6 @@ h3 {
     letter-spacing: -0.02em;
 }
 
-/* Mosaico inspirado na marca dos Institutos Federais: círculo vermelho + quadrados */
 .marca strong::before {
     content: "";
     flex: none;
@@ -165,8 +158,6 @@ h3 {
     background: rgba(255, 255, 255, 0.16);
 }
 
-/* ---------- Usuário no cabeçalho ---------- */
-
 .usuario {
     display: flex;
     align-items: center;
@@ -191,7 +182,6 @@ h3 {
     text-underline-offset: 3px;
 }
 
-/* Botões sobre o cabeçalho verde */
 .cabecalho .botao {
     background: #ffffff;
     color: var(--destaque-profundo);
@@ -211,8 +201,6 @@ h3 {
 .cabecalho .botao.secundario:hover {
     background: rgba(255, 255, 255, 0.16);
 }
-
-/* ---------- Botões ---------- */
 
 .botao {
     display: inline-flex;
@@ -264,8 +252,6 @@ h3 {
     gap: 12px;
     margin-top: 28px;
 }
-
-/* ---------- Área principal ---------- */
 
 main.conteudo {
     flex: 1;
@@ -345,8 +331,6 @@ h2 {
     white-space: pre-line;
 }
 
-/* ---------- Cards de projeto ---------- */
-
 .grade {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -417,8 +401,6 @@ h2 {
     transform: translateX(4px);
 }
 
-/* ---------- Banner (imagem do projeto) ---------- */
-
 .banner {
     display: block;
     width: 100%;
@@ -448,8 +430,6 @@ h2 {
     border-radius: var(--raio);
     box-shadow: var(--sombra-forte);
 }
-
-/* ---------- Números em destaque ---------- */
 
 .numeros {
     display: grid;
@@ -486,8 +466,6 @@ h2 {
     letter-spacing: normal;
     line-height: 1.4;
 }
-
-/* ---------- Tabelas ---------- */
 
 .tabela {
     overflow-x: auto;
@@ -534,8 +512,6 @@ td.vazio {
     color: var(--texto-suave);
     text-align: center;
 }
-
-/* ---------- Formulários ---------- */
 
 .formulario {
     display: flex;
@@ -669,8 +645,6 @@ td.vazio {
     display: none;
 }
 
-/* ---------- Vistos recentemente (Desafio) ---------- */
-
 .vistos {
     display: flex;
     flex-wrap: wrap;
@@ -704,8 +678,6 @@ td.vazio {
     background: #d6eedb;
 }
 
-/* ---------- Rodapé ---------- */
-
 .rodape {
     border-top: 4px solid var(--destaque);
     background: var(--destaque-profundo);
@@ -721,8 +693,6 @@ td.vazio {
     padding-top: 24px;
     padding-bottom: 24px;
 }
-
-/* ---------- Telas pequenas ---------- */
 
 .menu a,
 .botao,

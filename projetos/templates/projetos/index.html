@@ -9,10 +9,6 @@
         <p class="descricao">Conheça os projetos desenvolvidos pelos estudantes do campus. Para inscrever o seu projeto, entre com a sua conta.</p>
     </header>
 
-    <!--
-        Desafio: projetos vistos recentemente por este visitante.
-        Exibir este bloco somente quando houver projetos vistos.
-    -->
     {% if vistos %}
     <p class="vistos">
         <strong>Vistos recentemente:</strong>
@@ -25,10 +21,6 @@
     <div class="grade">
         {% for projeto in projetos %}
             <article class="card">
-                <!--
-                    Banner do projeto: exibir a imagem cadastrada (com o título no alt).
-                    Quando o projeto não tiver banner, manter o bloco abaixo.
-                -->
                 {% if projeto.banner %}
                     <img class="banner" src="{{ projeto.banner.url }}" alt="{{ projeto.titulo }}">
                 {% else %}
